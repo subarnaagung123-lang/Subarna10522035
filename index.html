@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🏦 My Smart Contract Dashboard</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* Header */
+        .header {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        .header h1 {
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            color: #666;
+        }
+
+        /* Status Koneksi */
+        .wallet-status {
+            background: #f0f0f0;
+            border-radius: 15px;
+            padding: 15px 20px;
+            margin-bottom: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .connect-btn {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            transition: transform 0.2s;
+        }
+
+        .connect-btn:hover {
+            transform: scale(1.05);
+        }
+
+        .wallet-info {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .badge {
+            background: #4caf50;
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+        }
+
+        .address {
+            font-family: monospace;
+            background: white;
+            padding: 8px 15px;
+            border-radius: 10px;
+            font-size: 14px;
+        }
+
+        /* Card Grid */
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        .card h2 {
+            color: #667eea;
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 10px;
+        }
+
+        /* Tombol Deploy */
+        .deploy-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 15px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            width: 100%;
+            margin-top: 15px;
+            transition: transform 0.2s;
+        }
+
+        .deploy-btn:hover:not(:disabled) {
+            transform: translateY(-2px);
+        }
+
+        .deploy-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        /* Info Kontrak */
+        .contract-info {
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 15px;
+            margin-top: 20px;
+        }
+
+        .contract-address {
+            background: #e9ecef;
+            padding: 10px;
+            border-radius: 8px;
+            font-family: monospace;
+            font-size: 12px;
+            word-break: break-all;
+            margin: 10px 0;
+        }
+
+        .copy-btn {
+            background: #28a745;
+            color: white;
+            border: none;
+            padding: 5px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 12px;
+        }
+
+        /* Form Transfer */
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            color: #555;
+            font-weight: 500;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+
+        .transfer-btn {
+            background: #dc3545;
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            width: 100%;
+            font-weight: bold;
+        }
+
+        .transfer-btn:hover:not(:disabled) {
+            background: #c82333;
+        }
+
+        /* Balance Display */
+        .balance-box {
+            background: linear-gradient(135deg, #667eea20 0%, #764ba220 100%);
+            border-radius: 12px;
+            padding: 15px;
+            margin: 15px 0;
+            text-align: center;
+        }
+
+        .balance-box h3 {
+            color: #667eea;
+            font-size: 2rem;
+        }
+
+        /* Activity Log */
+        .activity-log {
+            background: #1e1e2e;
+            color: #00ff88;
+            border-radius: 15px;
+            padding: 20px;
+            font-family: monospace;
+            font-size: 13px;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        .log-entry {
+            padding: 8px 0;
+            border-bottom: 1px solid #333;
+        }
+
+        /* Loading */
+        .loading {
+            text-align: center;
+            padding: 20px;
+            color: #888;
+        }
+
+        /* Alert */
+        .alert {
+            padding: 12px;
+            border-radius: 8px;
+            margin: 15px 0;
+        }
+
+        .alert-success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .alert-error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        .alert-info {
+            background: #d1ecf1;
+            color: #0c5460;
+            border: 1px solid #bee5eb;
+        }
+
+        button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>🏦 My Smart Contract Dashboard</h1>
+            <p>Deploy dan kelola smart contract token Anda sendiri dengan mudah</p>
+        </div>
+
+        <!-- Wallet Status -->
+        <div class="wallet-status">
+            <div class="wallet-info">
+                <span class="badge" id="networkBadge">⚡ Sepolia Testnet</span>
+                <span id="walletAddress" class="address">Belum terhubung</span>
+            </div>
+            <button id="connectWalletBtn" class="connect-btn">🔌 Connect Wallet</button>
+        </div>
+
+        <!-- Grid Utama -->
+        <div class="card-grid">
+            <!-- Card 1: Deploy Contract -->
+            <div class="card">
+                <h2>🚀 Deploy Smart Contract</h2>
+                <p style="color:#666; margin-bottom:15px;">Buat token ERC-20 Anda sendiri dengan sekali klik!</p>
+                
+                <div class="form-group">
+                    <label>Nama Token</label>
+                    <input type="text" id="tokenName" value="Token Saya" placeholder="Nama token">
+                </div>
+                <div class="form-group">
+                    <label>Simbol Token</label>
+                    <input type="text" id="tokenSymbol" value="TKN" placeholder="Contoh: BTC, ETH, TKN">
+                </div>
+                <div class="form-group">
+                    <label>Jumlah Supply Awal</label>
+                    <input type="number" id="initialSupply" value="1000000" placeholder="Jumlah token">
+                </div>
+                
+                <button id="deployBtn" class="deploy-btn">⛏️ Deploy Contract Sekarang</button>
+                
+                <div id="deployResult" style="margin-top: 15px;"></div>
+            </div>
+
+            <!-- Card 2: Interaksi Contract (Otomatis muncul setelah deploy) -->
+            <div class="card" id="interactCard" style="display: none;">
+                <h2>🔄 Kelola Token</h2>
+                
+                <div id="contractDisplay" class="contract-info">
+                    <strong>📄 Kontrak Aktif:</strong>
+                    <div id="activeContractAddress" class="contract-address">-</div>
+                    <button id="copyAddressBtn" class="copy-btn">📋 Copy Address</button>
+                </div>
+
+                <div id="balanceDisplay" class="balance-box">
+                    <small>💰 Balance Anda</small>
+                    <h3 id="userBalance">0 <span id="tokenSymbolDisplay">TKN</span></h3>
+                </div>
+
+                <div class="form-group">
+                    <label>Transfer ke Alamat</label>
+                    <input type="text" id="transferTo" placeholder="0x... (alamat penerima)">
+                </div>
+                <div class="form-group">
+                    <label>Jumlah Token</label>
+                    <input type="number" id="transferAmount" placeholder="Jumlah">
+                </div>
+                <button id="transferBtn" class="transfer-btn">💸 Transfer Token</button>
+                
+                <button id="refreshBalanceBtn" style="margin-top:10px; background:#6c757d; color:white; border:none; padding:8px; border-radius:8px; width:100%; cursor:pointer;">🔄 Refresh Balance</button>
+            </div>
+        </div>
+
+        <!-- Activity Log -->
+        <div class="card">
+            <h2>📋 Activity Log</h2>
+            <div id="activityLog" class="activity-log">
+                <div class="log-entry">✨ Siap terhubung ke wallet...</div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/web3@1.10.0/dist/web3.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

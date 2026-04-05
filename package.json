@@ -1,0 +1,15 @@
+{
+  "name": "smartcontract-blockchain-website",
+  "version": "1.0.0",
+  "description": "Website interaktif untuk smart contract blockchain explorer",
+  "main": "index.html",
+  "scripts": {
+    "start": "live-server --port=3000"
+  },
+  "keywords": ["blockchain", "smartcontract", "web3", "ethereum"],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "live-server": "^1.2.2"
+  }
+}
